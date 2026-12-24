@@ -1,14 +1,27 @@
 {
+  "version": "v2",
   "network": "Stellar Testnet (Protocol 30 Bell)",
   "networkPassphrase": "Test SDF Network ; September 2015",
   "rpcUrl": "https://soroban-testnet.stellar.org",
-  "contractId": "CDERLZBMYIWXTHDTOXDRSWLD4CHNHTN56N7DTA5HYNQDKGSF7Y7NWLCD",
-  "wasmHash": "5029c5b2244e80a7e8c1d45b3eb42fac9d8afc13eae1bd215ca02e90439eb13a",
-  "wasmSizeBytes": 13583,
-  "xlmSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "contractId": "CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7",
+  "wasmHash": "9dde30dc345673316c4549a1b4bd7275ec849e4b63d0bbe214a7af6c6a90397e",
+  "wasmSizeBytes": 23704,
+  "tokens": {
+    "XLM": {
+      "symbol": "XLM",
+      "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "pqThreshold": 50,
+      "windowCap24h": 80
+    },
+    "USDC": {
+      "symbol": "USDC",
+      "contractId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "pqThreshold": 200,
+      "windowCap24h": 500
+    }
+  },
   "pqAlgorithm": "FIPS 204 ML-DSA-44 (CAP-87)",
-  "pqContext": "BELLVAULT_V1",
-  "pqThresholdXlm": 50,
+  "pqContext": "BELLVAULT_V2",
   "pqPublicKeyHex": "ca14f7c75ad9bfad3c0c0fdce2babd53c64118709350d0a31cb2247caa2d696a993365b09440cebfb4dbcb3f67945f946197b9f5e4348e68b74148fdf0982ae1d1b0e28a80a2fb9d2a6155166f72c94fe48c6edac5b08be1787555352254d5e82b782d24bdc16c7cce31a2158682a929c7a277325e13326690eacb48aaff5cd72275c6782dabebb25949ffe86b0138b7805f6063c1a00a71d5ef3399b87b04f92d6d6653ac853ed7e4699a0a7f00b88b004de24a0b2b40589329077cad6b24452e05feac95efc6ab9f4ef0b9a38582d9cd8d5cd829d5311c0d157a10ac4b383c1a79c1702e8a80a2b3f7ad2b0a914da7bd9bf610950478fd6526e4adc6d1bbcad5ea0a691fd931dd4696f3f2749dd43c60fe4c69beb64c3b984bbcde06ef3d435584c02cce7586028318371635f16b0ad6adfa5c3be752be13feed3ae5343451010efda166211d683b79ef79d83cfd36ec5460261384ceed0607f385a798884222288044b8220501479a7eb181d27ada7f9f8c762fec14fa513a3a52094dd1988a066528de691664c4e0e48223e9ed3975edc3062feea950550661d66ec988e105e243f1e6ea5961d6c3e30e7519e3bd15a1ccbb845ae410b9277c7396bc2d69f8a77d71c9216edf5ebb04b518b712be07656167c8d496c8128040234d0b4820d11353eb330f858c196409372af0d5e23acc2651108e8834973fd1a996f85603bf277960c0b99dc750fb4b5b9e8136678ad16fb6907ea28dfcb84495eb6e8c644b8c549cb7c5a0f67502ee0d0997b3cd9811d1afb9fe6ca4b05a4365e60a2b298ba2917db7d2aefa3576009bccdb92830c23926e7b612aea36b1016b854467173a92abcf9d98d0d144af30d8702c318357bbf3d5a560d15eb2cb2c7f334c07adc4d35e0366e31762694ec9258ce885aefc145026a82e0187d4e501f62c83242060ff6d30e558ee82570c21976bb8a5d57ac8e2939e9900847c532f8e469412e66aaf0ec6f5ba9c57c40e8bc4f8dc851d20cf1f6b5930b17752cd0e0a88ed917396938f6ffe3425d87b3d98c0949136f3c63b9071a54494dc07fb057844611a26a34f5d5bf1265ef8bf0f732bbff150fd0dbc10004aeedfba863741cb39a55a4303179d8be799d381f6484a3d037247a9a4e25856df6d11d86712e0a8f8404b2e0df0b06028261779cea82b8de06b933fe3f11aa43f4bdab7612c7495369dbd849c13fd205992348b39a5c5e23b47df802d23d0493876ed234a2e59a2c7efc89731cc944913e37a05ccca740f665c44180a304fc33fa02b063ef27ae00d17d768362a94839a2e8e8107d0fcf8ac1e07a35d7a6618bb55ea1c0978e94b413a0709e0ba34d7d6d6d09a92deff97a9ce196e76a8715a2611c6e8cb24cc6be0bbb2452d3a6251991485bd65ba51ea83fd8842697c5de0c5d2d6340cf8d1ab4b91468663eecc8e4c7b4a67fa4b278aae0b39ce56980c1495a49590844fb428525980f8ba12bd1d3896c92ab0b23ca36ee1d15cdccd8ff2e5666d6748e16a61afee7f8e793520981cf27189533433326f5b9715ca722ec355429f227c7488abe0daeb4ec710e36544cdb1db21aaafd1172309210ac1b31869f1502e61a355c05df5f7d69986b34892c96f92e495ee4ede0da53f81b75eeee5cce30b04fb9dc9d5cbc48e8e80e525a5ee27d53e93b43ed0b83bbf4bc4633b8e42f13c5939541d9cd8e2a2c87b28968dd2132db66e0bec87638b3ce7c60499e022b3566117a6403cee3a09d35e0e1d300cee9694e30e0f4cdff6ceb73205ddb62ec091f30e7c4fc46566836a0cd0fcf0f2b7bab80cd38452a962559829be988765ec39d4fefb69223dc425",
   "pqPublicKeyHash": "548fdcbd3b8a4cafdf28013c06356398df04fb75e246611b574b4eda2242c3ae",
   "accounts": {
@@ -17,46 +30,61 @@
     "payee": "GBLFPI5DM6MC65A7APGKBJ2QWQ2QMC3NFNBO2XNY5M4X7CCOXCV24LUQ"
   },
   "txs": {
-    "uploadWasm": "319c8638825eccf3b24ba36edcce3fb48a51e4a43da474904bd1a9b9f4c418e0",
-    "deployContract": "6b0437346aefe8cca99682b714a5b4de1ce014fbd4eefa4a488e676a15d628ad",
-    "init": "e69e0e147eb3e570200c244355a1adb2ba44b91c84c00c3508780958b176aa90",
-    "createStandard": "7d68ef4e7c23326770f03e9d6db3507099f10337ef526a4705254f219d612e6a",
-    "fundStandard": "0fba47d7a1c4f9aa2a4318d95c4c2c83a9e3d241628749557bd9d88fef137879",
-    "releaseStandard": "0063cad4387f3ef84183bca5c975da1e16a949c3aca2e630e44865399edfa65b",
-    "createPq": "fbc888b06efeff22c9d6a3a700c17351229ffd4de784803d47def33198a20ad0",
-    "fundPq": "9d0b2bd88491f8e2dfe08cdf8f0d3c8ace445b103039fcc0556488627455cb48",
-    "releasePq": "81c7e4dc22f7755278463b4fca6d39055284da6a4882cdcfcdd69a11a77778ed",
-    "createOpen": "cb41de1e8f2283e967d5c12bd0e7dc36b73891646d40e62f8744f5c49a57d1df"
+    "uploadWasm": "ccbd96cae395dc29882295e41c8500da8342a4ef2608db589d2ffc9a2177522b",
+    "deployContract": "b5ffaf565f3ccfff7548c7ac791a3342b6229b39f0a2bfa650350a60a328c081",
+    "init": "1a3367065f3010760aa821dd1f15b577c4af75a880507482698adab208eadab5",
+    "setUsdcPolicy": "c33a44d25c9c9944ac6597c356f4245d6909a9a1ae3ad72233b5b20fc8c4f8b1",
+    "createStandard": "8f5da960d0825b6255b144170e8d8bf2ec92701e94498693517f39e308df8f46",
+    "fundStandard": "c61cf3ca2ea875b85e60447909855e1ca1e3c8e512359d59e1910de8b14f3fd9",
+    "releaseStandard": "c08e8a0df89840bd8a5349606670e7d08a0e85c9e68fb9dd659a68eb33ec53f2",
+    "createPq": "64bf173b898cdfd5b6d7f3dd34e9cb86c5ddb841a68b7d5f11e4695f87c4d054",
+    "fundPq": "a0a9722a095a4045f3505dd4a27b28946562f673c87c1f733fa18e40e131297a",
+    "releasePq": "268dfa96b28ba768bbc9842f80a19cbe3d7ad1034498a5159da979f4600509ad",
+    "createOpen": "afbc7bd922711f80ea8997e956e80efb4230b28ba6e66d0a988b8cbd42111a29",
+    "fundLiveDemo": "a4ab29b4c19cd0039663e931a2efc95ee8924bd4a045fbda10bc7e37c4ff59e3"
   },
   "ed25519BlockedOnPqInvoice": true,
   "verifiedInvoices": [
     {
       "muxId": 10001,
-      "muxedAddress": "WDERLZBMYIWXTHDTOXDRSWLD4CHNHTN56N7DTA5HYNQDKGSF7Y7NWAAAAAAAAABHCH3AU",
-      "label": "Design Retainer Milestone 1",
-      "amountXlm": 15,
+      "muxedAddress": "WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUAAAAAAAAAABHCEOIA",
+      "label": "Brand Design Sprint #1",
+      "token": "XLM",
+      "amount": 20,
       "tier": "Ed25519 Standard",
-      "status": "Released",
-      "txHash": "0063cad4387f3ef84183bca5c975da1e16a949c3aca2e630e44865399edfa65b"
+      "fundTxHash": "c61cf3ca2ea875b85e60447909855e1ca1e3c8e512359d59e1910de8b14f3fd9",
+      "releaseTxHash": "c08e8a0df89840bd8a5349606670e7d08a0e85c9e68fb9dd659a68eb33ec53f2"
     },
     {
       "muxId": 10002,
-      "muxedAddress": "WDERLZBMYIWXTHDTOXDRSWLD4CHNHTN56N7DTA5HYNQDKGSF7Y7NWAAAAAAAAABHCKKTU",
+      "muxedAddress": "WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUAAAAAAAAAABHCJ73A",
       "label": "Treasury Security Audit Q4",
-      "amountXlm": 120,
+      "token": "XLM",
+      "amount": 120,
       "tier": "ML-DSA-44 Post-Quantum",
-      "status": "Released (PQ Verified)",
-      "txHash": "81c7e4dc22f7755278463b4fca6d39055284da6a4882cdcfcdd69a11a77778ed"
+      "fundTxHash": "a0a9722a095a4045f3505dd4a27b28946562f673c87c1f733fa18e40e131297a",
+      "releaseTxHash": "268dfa96b28ba768bbc9842f80a19cbe3d7ad1034498a5159da979f4600509ad"
     },
     {
       "muxId": 10003,
-      "muxedAddress": "WDERLZBMYIWXTHDTOXDRSWLD4CHNHTN56N7DTA5HYNQDKGSF7Y7NWAAAAAAAAABHCO2CU",
-      "label": "Protocol Integration Sprint — Open",
-      "amountXlm": 75,
+      "muxedAddress": "WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUAAAAAAAAAABHCNPKA",
+      "label": "Frontend Architecture Milestone",
+      "token": "XLM",
+      "amount": 75,
       "tier": "ML-DSA-44 Post-Quantum",
-      "status": "Open (Awaiting Deposit)",
-      "txHash": "cb41de1e8f2283e967d5c12bd0e7dc36b73891646d40e62f8744f5c49a57d1df"
+      "fundTxHash": null,
+      "releaseTxHash": null
+    },
+    {
+      "muxId": 10004,
+      "muxedAddress": "WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUAAAAAAAAAABHCS45A",
+      "label": "Smart Contract Audit Retainer",
+      "token": "XLM",
+      "amount": 65,
+      "tier": "ML-DSA-44 Post-Quantum",
+      "fundTxHash": "a4ab29b4c19cd0039663e931a2efc95ee8924bd4a045fbda10bc7e37c4ff59e3",
+      "releaseTxHash": null
     }
   ],
-  "verifiedAt": "2026-12-24T11:21:41.204Z"
+  "verifiedAt": "2026-12-24T13:40:39.913Z"
 }
