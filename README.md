@@ -6,10 +6,11 @@
 
 ---
 
-## Live Stellar Testnet Deployment (v2)
+## Live Demo & Stellar Testnet Deployment (v2)
 
 | Item | Verified Value |
 | :--- | :--- |
+| **Live Web App (Vercel)** | https://bellvault-psi.vercel.app (`/vault` for live interactive Testnet sandbox) |
 | **Network** | Stellar Testnet (Protocol 30 "Bell" — `Test SDF Network ; September 2015`) |
 | **Contract ID** | `CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7` |
 | **Stellar Lab** | https://lab.stellar.org/r/testnet/contract/CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7 |
