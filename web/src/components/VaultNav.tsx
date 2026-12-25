@@ -50,7 +50,7 @@ export default function VaultNav({ contractId }: VaultNavProps) {
   }, [isVault]);
 
   return (
-    <header className="sticky top-0 z-30 pt-5 pb-3 backdrop-blur-[2px]">
+    <header className="sticky top-0 z-30 bg-[#0c0c0c]/75 pt-4 pb-3 backdrop-blur-sm">
       <nav
         aria-label="Primary"
         className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2 px-4 text-[13px] font-normal sm:gap-5 sm:text-sm"
