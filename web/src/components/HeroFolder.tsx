@@ -1,69 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ExternalLink, Lock, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ExternalLink } from "lucide-react";
 
 interface HeroFolderProps {
   releasePqUrl: string;
-  standardW: string;
-  pqW: string;
 }
 
-type TierMode = "pq" | "std";
+export default function HeroFolder({ releasePqUrl }: HeroFolderProps) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, pocketY: 0, active: false });
 
-export default function HeroFolder({
-  releasePqUrl,
-  standardW,
-  pqW,
-}: HeroFolderProps) {
-  const [tier, setTier] = useState<TierMode>("pq");
-  const [slipPulled, setSlipPulled] = useState(false);
+  function handlePointerEnter() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (boxRef.current) {
+      rectRef.current = boxRef.current.getBoundingClientRect();
+    }
+  }
 
-  const isPq = tier === "pq";
-  const activeW = isPq ? pqW : standardW;
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    const rect = rectRef.current;
+    if (!rect || rect.width === 0 || rect.height === 0) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Number((-ny * 5.2).toFixed(2)),
+      ry: Number((nx * 6.4).toFixed(2)),
+      pocketY: -4,
+      active: true,
+    });
+  }
+
+  function handlePointerLeave() {
+    rectRef.current = null;
+    setTilt({ rx: 0, ry: 0, pocketY: 0, active: false });
+  }
 
   return (
     <div
-      className="relative w-full max-w-[680px] pt-8 sm:pt-12"
-      onMouseEnter={() => setSlipPulled(true)}
-      onMouseLeave={() => setSlipPulled(false)}
+      ref={boxRef}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="hero-enter relative w-full max-w-[660px]"
+      style={{
+        transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        transition: tilt.active
+          ? "transform 110ms cubic-bezier(0.22, 1, 0.36, 1)"
+          : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
     >
-      {/* Back folder sheet + top-right mechanical tab */}
+      {/* Back folder sheet with top-right tab */}
       <div className="relative">
-        <div className="flex items-end justify-between">
-          {/* Interactive spine tier switch tucked along the left edge */}
-          <div className="mb-1.5 flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setTier("std");
-                setSlipPulled(true);
-              }}
-              className={`cursor-pointer border px-2.5 py-1 font-mono-code text-[11px] transition-colors ${
-                !isPq
-                  ? "border-[#8e8e8e] bg-[#1e1e1e] text-white"
-                  : "border-[#2a2a2a] bg-[#111111] text-[#7c7c7c] hover:text-[#cccccc]"
-              }`}
-            >
-              20 XLM · Ed25519
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTier("pq");
-                setSlipPulled(true);
-              }}
-              className={`cursor-pointer border px-2.5 py-1 font-mono-code text-[11px] transition-colors ${
-                isPq
-                  ? "border-[#dfa042] bg-[#21180b] text-[#dfa042]"
-                  : "border-[#2a2a2a] bg-[#111111] text-[#7c7c7c] hover:text-[#cccccc]"
-              }`}
-            >
-              120 XLM · ML-DSA-44
-            </button>
-          </div>
-
+        <div className="flex justify-end pr-0">
           <div className="h-7 w-40 rounded-t-xl border-x border-t border-[#595959] bg-[#212121] px-4 pt-1.5 text-right sm:w-48">
             <span className="font-mono-code text-[11px] font-semibold tracking-wider text-[#b0b0b0]">
               PROTOCOL 30
@@ -72,47 +64,27 @@ export default function HeroFolder({
         </div>
 
         <div className="vault-folder-back relative -mt-px rounded-tl-xl rounded-tr-none rounded-b-xl px-5 pt-4 pb-6 sm:px-8">
-          {/* Top back-plate corner arrow + status */}
-          <div className="mb-7 flex items-center justify-between text-xs text-[#9c9c9c]">
-            <ArrowDownRight className="h-4 w-4 text-[#a8a8a8]" />
+          {/* Top back-plate corner arrow + live indicator */}
+          <div className="mb-4 flex items-center justify-between text-xs text-[#9c9c9c]">
+            <ArrowDownRight
+              className="h-4 w-4 text-[#a8a8a8] transition-transform duration-200"
+              style={{
+                transform: tilt.active ? "translate(2px, 2px)" : "translate(0, 0)",
+              }}
+            />
             <span className="font-mono-code text-[11px] text-[#38b885]">
               TESTNET LIVE | 8/8 TESTS
             </span>
           </div>
 
-          {/* SLIDING INNER ESCROW SLIP — physically pulls upward out of the matte folder pocket */}
-          <div className="relative z-10 mx-2 sm:mx-4">
-            <div
-              className="dossier-slip border border-[#3e3e3e] bg-[#1a1a1a] px-4 py-3 sm:px-5"
-              style={{
-                transform: slipPulled ? "translateY(-8px)" : "translateY(14px)",
-              }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-mono-code text-[11px]">
-                  {isPq ? (
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#dfa042]" />
-                  ) : (
-                    <Lock className="h-3.5 w-3.5 text-[#38b885]" />
-                  )}
-                  <span className={isPq ? "text-[#dfa042]" : "text-[#38b885]"}>
-                    {isPq
-                      ? "SLIP #10002 | ML-DSA-44 SEAL (2,420B)"
-                      : "SLIP #10001 | ED25519 STANDARD (< 50 XLM)"}
-                  </span>
-                </div>
-                <span className="font-mono-code text-[10px] text-[#8e8e8e]">
-                  {isPq ? "ED25519 BLOCKED" : "24H CAP: 20/80 XLM"}
-                </span>
-              </div>
-              <div className="font-mono-code mt-1.5 truncate text-[11px] text-[#d6d6d6]">
-                CAP-84: {activeW}
-              </div>
-            </div>
-          </div>
-
-          {/* Front matte folder pocket sitting over the bottom half of the sliding slip */}
-          <div className="relative z-20 -mt-5">
+          {/* Front matte folder pocket with layered depth lift */}
+          <div
+            className="hero-pocket-enter relative"
+            style={{
+              transform: `translateY(${tilt.pocketY}px)`,
+              transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
             <div className="flex justify-end pr-8 sm:pr-14">
               <div className="h-5 w-44 rounded-t-lg border-x border-t border-[#3f3f3f] bg-[#141414] sm:w-56" />
             </div>
