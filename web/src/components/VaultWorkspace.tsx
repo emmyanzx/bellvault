@@ -48,10 +48,10 @@ export default function VaultWorkspace() {
       setLoadError(null);
       const res = await fetch("/api/vault/state", { cache: "no-store" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load Stellar Testnet state");
+      if (!res.ok) throw new Error(data.error || "Could not load live vault data from Stellar Testnet");
       setState(data as LiveVaultState);
     } catch (e) {
-      setLoadError(e instanceof Error ? e.message : "RPC fetch error");
+      setLoadError(e instanceof Error ? e.message : "Connection error");
     } finally {
       setLoading(false);
     }
@@ -107,14 +107,14 @@ export default function VaultWorkspace() {
         if (data.policyBlocked) {
           setBanner({
             kind: "blocked",
-            title: `On-Chain Policy Guard Triggered (${data.code})`,
+            title: `Blocked by Vault Safety Rule (${data.code})`,
             detail: data.error,
           });
         } else {
           setBanner({
             kind: "error",
-            title: data.code || "Transaction Failed",
-            detail: data.error || "Could not complete action",
+            title: "Action Failed",
+            detail: data.error || "Could not complete this action",
           });
         }
         return;
@@ -162,12 +162,9 @@ export default function VaultWorkspace() {
               <ArrowDownRight className="mb-1 h-6 w-6 text-[#e4572e] sm:h-7 sm:w-7" />
             </div>
             <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#a8a8a8] sm:text-sm">
-              Testnet sandbox connected directly to{" "}
-              <code className="font-mono-code text-[#ececec]">
-                soroban-testnet.stellar.org
-              </code>
-              . Actions submit real Protocol 30 transactions using Friendbot-funded demo
-              accounts and a Testnet-only ML-DSA-44 sandbox key.
+              Interactive demo running live on Stellar Testnet. Every button sends a real
+              test transaction using pre-funded demo wallets and a Testnet-only quantum-safe
+              key — no wallet setup required.
             </p>
           </div>
 
@@ -190,7 +187,7 @@ export default function VaultWorkspace() {
               className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 border border-[#323232] bg-[#141414] px-3.5 py-2 text-xs font-medium text-[#ececec] hover:border-[#767676] disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-              Refresh RPC
+              Refresh
             </button>
           </div>
         </div>
@@ -219,7 +216,7 @@ export default function VaultWorkspace() {
                 <p className="text-xs leading-relaxed opacity-90">{banner.detail}</p>
                 {banner.muxedAddress && (
                   <p className="font-mono-code break-all pt-1 text-[11px] text-[#ececec]">
-                    W... Address: {banner.muxedAddress}
+                    Invoice Deposit Address (W…): {banner.muxedAddress}
                   </p>
                 )}
               </div>
@@ -230,7 +227,7 @@ export default function VaultWorkspace() {
                   rel="noreferrer"
                   className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded bg-[#ececec] px-3.5 py-2 text-xs font-semibold text-[#0c0c0c] hover:bg-white"
                 >
-                  View on Stellar Expert
+                  View Receipt on Stellar Expert
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -240,7 +237,7 @@ export default function VaultWorkspace() {
 
         {loadError && (
           <div className="border border-[#8f302c] bg-[#261110] p-4 text-sm text-[#fcc7c4]">
-            RPC Error: {loadError}
+            Could not reach Stellar Testnet: {loadError}
           </div>
         )}
 
@@ -250,10 +247,10 @@ export default function VaultWorkspace() {
             <div className="border border-[#2b2b2b] bg-[#141414] p-5">
               <div className="border-l-2 border-white pl-3">
                 <div className="font-mono-code text-[10px] tracking-widest text-[#8e8e8e]">
-                  ON-CHAIN TOTALS
+                  VAULT OVERVIEW
                 </div>
                 <div className="text-xs font-medium text-[#d4d4d4]">
-                  BellVault Contract State
+                  Live Testnet Activity
                 </div>
               </div>
               <div className="mt-5 grid grid-cols-3 gap-2">
@@ -267,13 +264,13 @@ export default function VaultWorkspace() {
                   <div className="font-mono-code text-2xl font-bold text-[#38b885]">
                     {state.stats.releasedCount}
                   </div>
-                  <div className="text-[11px] text-[#8e8e8e]">Released</div>
+                  <div className="text-[11px] text-[#8e8e8e]">Paid Out</div>
                 </div>
                 <div>
                   <div className="font-mono-code text-2xl font-bold text-[#dfa042]">
                     {state.stats.pqReleasedCount}
                   </div>
-                  <div className="text-[11px] text-[#8e8e8e]">PQ Verified</div>
+                  <div className="text-[11px] text-[#8e8e8e]">Quantum-Safe</div>
                 </div>
               </div>
             </div>
@@ -293,26 +290,26 @@ export default function VaultWorkspace() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="border-l-2 border-[#dfa042] pl-3">
                       <div className="font-mono-code text-[10px] tracking-widest text-[#8e8e8e]">
-                        TOKEN POLICY
+                        PAYOUT RULES
                       </div>
                       <div className="text-sm font-semibold text-white">
-                        {pol.symbol} Escrow
+                        {pol.symbol} Vault
                       </div>
                     </div>
                     <span className="font-mono-code border border-[#2f2f2f] bg-[#1c1c1c] px-2 py-0.5 text-[11px] text-[#cfcfcf]">
-                      Escrowed: {pol.escrowedBalance} {pol.symbol}
+                      Held: {pol.escrowedBalance} {pol.symbol}
                     </span>
                   </div>
 
                   <div className="mt-4 space-y-2 text-xs">
                     <div className="flex items-baseline justify-between text-[#a8a8a8]">
-                      <span>PQ Threshold</span>
+                      <span>Quantum lock starts at</span>
                       <strong className="font-mono-code text-sm text-[#dfa042]">
                         &ge; {pol.pqThreshold} {pol.symbol}
                       </strong>
                     </div>
                     <div className="flex items-baseline justify-between text-[#a8a8a8]">
-                      <span>24h Ed25519 Cap</span>
+                      <span>24h normal payout limit</span>
                       <strong className="font-mono-code text-sm text-[#ececec]">
                         {pol.windowSpent24h} / {pol.windowCap24h} {pol.symbol}
                       </strong>
@@ -335,12 +332,12 @@ export default function VaultWorkspace() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-medium text-white">
-                Create Live Escrow Invoice
+                Create a New Test Invoice
               </h2>
               <p className="mt-0.5 text-xs text-[#9c9c9c]">
-                Allocates the next 64-bit <code className="font-mono-code">mux_id</code>{" "}
-                on Stellar Testnet and derives its unique CAP-84{" "}
-                <code className="font-mono-code text-[#ececec]">W...</code> deposit address.
+                Creates a new invoice on Stellar Testnet with its own unique{" "}
+                <code className="font-mono-code text-[#ececec]">W...</code> deposit address
+                (CAP-84).
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -352,7 +349,7 @@ export default function VaultWorkspace() {
                 }}
                 className="min-h-[36px] cursor-pointer border border-[#323232] bg-[#1a1a1a] px-3 py-1.5 text-xs font-medium text-[#d4d4d4] hover:border-[#767676]"
               >
-                20 XLM (Standard)
+                20 XLM (Normal payout)
               </button>
               <button
                 type="button"
@@ -362,7 +359,7 @@ export default function VaultWorkspace() {
                 }}
                 className="min-h-[36px] cursor-pointer border border-[#6e4b1e] bg-[#21190e] px-3 py-1.5 text-xs font-medium text-[#dfa042] hover:border-[#dfa042]"
               >
-                85 XLM (Post-Quantum)
+                85 XLM (Quantum-safe)
               </button>
             </div>
           </div>
@@ -383,7 +380,7 @@ export default function VaultWorkspace() {
                 htmlFor="inv-label"
                 className="block text-xs font-medium text-[#b0b0b0]"
               >
-                Invoice description
+                What is this invoice for?
               </label>
               <input
                 id="inv-label"
@@ -401,7 +398,7 @@ export default function VaultWorkspace() {
               >
                 Amount (XLM) —{" "}
                 <span className={willRequirePq ? "text-[#dfa042]" : "text-[#38b885]"}>
-                  {willRequirePq ? "ML-DSA-44 required" : "Ed25519 allowed"}
+                  {willRequirePq ? "Needs quantum-safe approval" : "Normal approval allowed"}
                 </span>
               </label>
               <input
@@ -428,7 +425,7 @@ export default function VaultWorkspace() {
                 ) : (
                   <Plus className="h-4 w-4" />
                 )}
-                {busyKey === "create" ? "Creating…" : "Create on Testnet"}
+                {busyKey === "create" ? "Creating…" : "Create Invoice"}
               </button>
             </div>
           </form>
@@ -439,15 +436,15 @@ export default function VaultWorkspace() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-medium text-white">
-                Live On-Chain Escrow Invoices
+                Live Escrow Invoices
               </h2>
               <p className="text-xs text-[#9c9c9c]">
-                Real contract storage queried live via Soroban RPC.
+                Stored directly on Stellar Testnet and updated live.
               </p>
             </div>
             {state && (
               <span className="font-mono-code text-[11px] text-[#7c7c7c]">
-                Synced {new Date(state.fetchedAt).toLocaleTimeString()}
+                Updated {new Date(state.fetchedAt).toLocaleTimeString()}
               </span>
             )}
           </div>
@@ -455,7 +452,7 @@ export default function VaultWorkspace() {
           {loading && !state ? (
             <div className="flex items-center justify-center gap-2 py-12 text-sm text-[#9c9c9c]">
               <Loader2 className="h-4 w-4 animate-spin text-[#e4572e]" />
-              Querying Stellar Testnet RPC…
+              Loading live invoices from Stellar Testnet…
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -464,15 +461,25 @@ export default function VaultWorkspace() {
                   <tr className="border-b border-[#2a2a2a] font-mono-code text-[11px] uppercase tracking-wider text-[#8a8a8a]">
                     <th className="py-3 pr-3">ID</th>
                     <th className="py-3 pr-3">Invoice</th>
-                    <th className="py-3 pr-3">CAP-84 W… Address</th>
+                    <th className="py-3 pr-3">Deposit Address (W…)</th>
                     <th className="py-3 pr-3">Amount</th>
                     <th className="py-3 pr-3">Status</th>
-                    <th className="py-3">Live Actions</th>
+                    <th className="py-3">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#222222]">
                   {(state?.invoices || []).map((inv) => {
                     const isBusy = busyKey?.endsWith(`-${inv.muxId}`);
+                    const statusLabel =
+                      inv.status === "Open"
+                        ? "Unpaid"
+                        : inv.status === "Funded"
+                          ? "Held in Escrow"
+                          : inv.status === "Released"
+                            ? inv.releasedWithPq
+                              ? "Paid Out (Quantum-Safe)"
+                              : "Paid Out"
+                            : inv.status;
                     return (
                       <tr key={inv.muxId} className="align-middle">
                         <td className="font-mono-code whitespace-nowrap py-4 pr-3 font-semibold text-white">
@@ -488,11 +495,13 @@ export default function VaultWorkspace() {
                                   : "text-[#8e8e8e]"
                               }`}
                             >
-                              {inv.requiresPqAtCreation ? "ML-DSA-44 Tier" : "Ed25519 Tier"}
+                              {inv.requiresPqAtCreation
+                                ? "Quantum-safe payout"
+                                : "Normal payout"}
                             </span>
                             <span className="text-[#444]">|</span>
                             <span className="font-mono-code text-[#7c7c7c]">
-                              nonce={inv.nonce}
+                              nonce {inv.nonce}
                             </span>
                           </div>
                         </td>
@@ -502,7 +511,7 @@ export default function VaultWorkspace() {
                               type="button"
                               onClick={() => copyText(inv.muxedAddress, `w-${inv.muxId}`)}
                               className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#2f2f2f] bg-[#1a1a1a] px-2.5 py-1.5 text-[#d4d4d4] hover:border-[#767676] hover:text-white"
-                              title="Copy CAP-84 W... address"
+                              title="Copy invoice W... deposit address"
                             >
                               <span>{shortKey(inv.muxedAddress, 8, 5)}</span>
                               {copiedKey === `w-${inv.muxId}` ? (
@@ -536,8 +545,7 @@ export default function VaultWorkspace() {
                                     : "border-[#3f3f3f] bg-[#1b1b1b] text-[#ececec]"
                             }`}
                           >
-                            {inv.status}
-                            {inv.status === "Released" && inv.releasedWithPq ? " (PQ)" : ""}
+                            {statusLabel}
                           </span>
                         </td>
                         <td className="py-4">
@@ -555,7 +563,7 @@ export default function VaultWorkspace() {
                                 className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded bg-[#ececec] px-3 py-1.5 text-xs font-semibold text-[#0c0c0c] hover:bg-white disabled:opacity-40"
                               >
                                 {isBusy && <Loader2 className="h-3 w-3 animate-spin" />}
-                                Deposit via W…
+                                Pay Invoice
                               </button>
                             )}
 
@@ -572,7 +580,7 @@ export default function VaultWorkspace() {
                                   }
                                   className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 border border-[#444] bg-[#1a1a1a] px-2.5 py-1.5 text-xs font-medium text-[#ececec] hover:border-white disabled:opacity-40"
                                 >
-                                  Try Ed25519
+                                  Try Normal Release
                                 </button>
                                 <button
                                   type="button"
@@ -590,7 +598,7 @@ export default function VaultWorkspace() {
                                   ) : (
                                     <KeyRound className="h-3 w-3" />
                                   )}
-                                  Sign ML-DSA-44 &amp; Release
+                                  Quantum-Safe Release
                                 </button>
                                 <button
                                   type="button"
@@ -603,7 +611,7 @@ export default function VaultWorkspace() {
                                   }
                                   className="min-h-[34px] cursor-pointer border border-[#303030] px-2.5 py-1.5 text-xs text-[#9c9c9c] hover:border-[#f0655d] hover:text-[#f0655d] disabled:opacity-40"
                                 >
-                                  PQ Refund
+                                  Refund Client
                                 </button>
                               </>
                             )}
@@ -615,7 +623,7 @@ export default function VaultWorkspace() {
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 font-mono-code text-xs text-[#dfa042] hover:underline"
                               >
-                                Release Tx
+                                Payout Receipt
                                 <ExternalLink className="h-3 w-3" />
                               </a>
                             )}
@@ -626,7 +634,7 @@ export default function VaultWorkspace() {
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 font-mono-code text-xs text-[#dfa042] hover:underline"
                               >
-                                Deposit Tx
+                                Payment Receipt
                                 <ExternalLink className="h-3 w-3" />
                               </a>
                             )}
@@ -647,7 +655,7 @@ export default function VaultWorkspace() {
             <div className="flex items-center gap-2 text-white">
               <Terminal className="h-4 w-4 text-[#e4572e]" />
               <h2 className="text-base font-medium">
-                Independent Verification (Stellar CLI v30)
+                For Judges: Verify Directly with Stellar CLI v30
               </h2>
             </div>
             <pre className="font-mono-code mt-3 overflow-x-auto border border-[#262626] bg-[#0c0c0c] p-4 text-xs leading-relaxed text-[#cfcfcf]">
@@ -672,7 +680,7 @@ stellar contract invoke --id ${state.contractId} --source <YOUR_TESTNET_IDENTITY
               <div className="flex items-center gap-2 text-[#dfa042]">
                 <ShieldCheck className="h-4 w-4" />
                 <span className="font-mono-code text-xs font-semibold uppercase">
-                  CAP-84 Invoice #{selectedInvoice.muxId}
+                  Invoice #{selectedInvoice.muxId} · CAP-84
                 </span>
               </div>
               <button
@@ -688,22 +696,15 @@ stellar contract invoke --id ${state.contractId} --source <YOUR_TESTNET_IDENTITY
               {selectedInvoice.tokenSymbol})
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[#a8a8a8]">
-              Canonical deposit path: pass this{" "}
-              <code className="font-mono-code text-[#ececec]">W...</code> address to{" "}
-              <code className="font-mono-code text-[#ececec]">
-                fund_invoice(to, payer)
-              </code>{" "}
-              so the SAC emits{" "}
-              <code className="font-mono-code text-[#ececec]">
-                to_muxed_id={selectedInvoice.muxId}
-              </code>
-              .
+              Pay through BellVault using this unique{" "}
+              <code className="font-mono-code text-[#ececec]">W...</code> address so
+              Stellar automatically credits invoice #{selectedInvoice.muxId}.
             </p>
             <div className="mt-5 flex justify-center">
               {qrUrl && (
                 <img
                   src={qrUrl}
-                  alt="CAP-84 W... Muxed Contract QR"
+                  alt="Invoice deposit QR code"
                   width={184}
                   height={184}
                   className="h-46 w-46 border border-[#3a3a3a] bg-white p-2"
@@ -721,12 +722,12 @@ stellar contract invoke --id ${state.contractId} --source <YOUR_TESTNET_IDENTITY
               {copiedKey === "modal-w" ? (
                 <>
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Copied CAP-84 W… Address
+                  Copied Deposit Address
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copy CAP-84 W… Address
+                  Copy Deposit Address
                 </>
               )}
             </button>

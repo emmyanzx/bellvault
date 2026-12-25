@@ -76,7 +76,7 @@ export default function VaultNav({ contractId }: VaultNavProps) {
               : "text-[#8e8e8e] hover:text-[#ececec]"
           }`}
         >
-          Architecture
+          How It Works
         </Link>
 
         <Link
@@ -88,7 +88,7 @@ export default function VaultNav({ contractId }: VaultNavProps) {
               : "text-[#8e8e8e] hover:text-[#ececec]"
           }`}
         >
-          Security
+          Safety
         </Link>
 
         <Link

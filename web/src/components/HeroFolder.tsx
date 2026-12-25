@@ -73,7 +73,7 @@ export default function HeroFolder({ releasePqUrl }: HeroFolderProps) {
               }}
             />
             <span className="font-mono-code text-[11px] text-[#38b885]">
-              TESTNET LIVE | 8/8 TESTS
+              LIVE ON TESTNET
             </span>
           </div>
 
@@ -91,9 +91,9 @@ export default function HeroFolder({ releasePqUrl }: HeroFolderProps) {
 
             <div className="vault-folder-front -mt-px rounded-xl p-6 sm:p-10">
               <p className="text-xs font-normal tracking-wide text-[#a8a8a8] sm:text-sm">
-                Muxed Escrow <span className="mx-1.5 text-[#525252]">|</span> CAP-84 W…
-                Routing <span className="mx-1.5 text-[#525252]">|</span> ML-DSA-44
-                Treasury
+                Client Escrow <span className="mx-1.5 text-[#525252]">|</span> Unique
+                Invoice Addresses <span className="mx-1.5 text-[#525252]">|</span>{" "}
+                Quantum-Safe Payouts
               </p>
 
               <h1 className="mt-2 text-5xl font-bold tracking-[-0.04em] text-[#ececec] sm:text-7xl">
@@ -101,9 +101,10 @@ export default function HeroFolder({ releasePqUrl }: HeroFolderProps) {
               </h1>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#b0b0b0] sm:text-base">
-                One Soroban contract. One unique{" "}
+                One shared vault. A unique{" "}
                 <code className="font-mono-code text-[#ececec]">W...</code> deposit
-                address per invoice. Native post-quantum release for large payouts.
+                address for every client invoice. Extra quantum-safe approval before
+                large payouts leave.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#262626] pt-5">
@@ -121,7 +122,7 @@ export default function HeroFolder({ releasePqUrl }: HeroFolderProps) {
                     rel="noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[#3a3a3a] bg-[#1b1b1b] px-4 py-2.5 font-mono-code text-xs text-[#d6d6d6] transition-colors hover:border-[#767676] hover:text-white"
                   >
-                    PQ Proof Tx
+                    See Live Proof
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

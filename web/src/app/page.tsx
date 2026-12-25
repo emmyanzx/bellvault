@@ -10,20 +10,20 @@ import { EXPLORER_BASE, shortKey } from "@/lib/stellar";
 
 const SECURITY_PILLARS = [
   {
-    title: "True On-Chain CAP-84 Deposit Routing",
-    body: "fund_invoice(to: MuxedAddress, payer) validates the W... strkey on-chain, extracts its 64-bit mux_id, credits the invoice, and forwards the W... address directly into TokenClient::transfer so the Stellar Asset Contract emits to_muxed_id.",
+    title: "Every Invoice Gets Its Own Deposit Address",
+    body: "When a client pays through BellVault using their invoice’s unique W... address, the contract automatically matches the deposit to that exact job and records it cleanly on Stellar (CAP-84).",
   },
   {
-    title: "No Ed25519 Downgrade or Splitting Bypass",
-    body: "Routine small payouts stay fast with Ed25519 up to each token’s rolling 24-hour cap (80 XLM / 500 USDC). High-value releases, threshold changes, key rotations, and surplus sweeps strictly require NIST FIPS 204 ML-DSA-44 verification.",
+    title: "Large Payouts Can’t Be Bypassed by Splitting",
+    body: "Small payouts stay fast up to a rolling 24-hour cap (80 XLM or 500 USDC). Anything above the single-payout limit — plus rule changes, key updates, or surplus recovery — strictly requires quantum-safe approval (NIST ML-DSA-44), so a stolen normal key can’t lower the limit or drain funds in small pieces.",
   },
   {
-    title: "Protected Escrowed Liability & Direct-Send Recovery",
-    body: "Plain wallet sends directly to W... bypass fund_invoice and stay uncredited. BellVault tracks exact EscrowedBalance per token and bounds PQ-signed sweep_surplus strictly to balance minus escrowed funds, keeping client money untouchable.",
+    title: "Client Escrow Money Stays Untouchable",
+    body: "If someone accidentally transfers funds directly to an address outside the invoice flow, the extra balance stays separate rather than messing up invoice accounting. Only that extra uncredited surplus can ever be swept out — active client escrow money stays locked.",
   },
   {
-    title: "Per-Invoice Nonces & Honest Protocol Boundaries",
-    body: "Each invoice carries its own nonce so concurrent reviewers never collide. CAP-87 secures contract-level authorization inside Soroban while Stellar network transaction envelopes remain Ed25519.",
+    title: "Built for Real Teams, With Honest Limits",
+    body: "Each invoice tracks its own independent counter so multiple people testing or paying out at the same time never clash. Honest boundary: quantum-safe checks protect payout approval inside the vault contract, while standard Stellar network fees and transaction envelopes still use Ed25519.",
   },
 ];
 
@@ -70,25 +70,26 @@ export default function LandingPage() {
           <Reveal>
             <div className="group flex items-end gap-3">
               <h2 className="text-3xl font-normal tracking-[-0.025em] text-[#ececec] sm:text-5xl">
-                About BellVault
+                How BellVault Works
               </h2>
               <ArrowDownRight className="arrow-nudge mb-1 h-7 w-7 text-[#e4572e] sm:h-9 sm:w-9" />
             </div>
 
             <div className="mt-7 max-w-[62ch] space-y-5 text-base font-light leading-relaxed text-[#b8b8b8] sm:text-[17px]">
               <p>
-                Most escrow contracts on Stellar deploy a fresh contract instance for every
-                client or rely strictly on Ed25519 keys for every treasury payout. BellVault
-                uses Stellar Protocol 30 to collapse unlimited client escrows into one{" "}
-                <span className="text-[#ececec]">23.7 KB</span> contract.
+                Normally, holding client payments on Stellar means deploying a brand-new
+                escrow contract for every job, or trusting one regular key with every large
+                withdrawal. BellVault handles unlimited client invoices inside a single{" "}
+                <span className="text-[#ececec]">23.7 KB</span> vault powered by Stellar
+                Protocol 30.
               </p>
               <p>
-                Every invoice receives a deterministic{" "}
-                <code className="font-mono-code text-[#ececec]">W...</code> muxed contract
-                address for clean on-chain attribution, while high-value releases above your
-                XLM or USDC threshold verify a{" "}
-                <span className="text-[#ececec]">2,420-byte NIST ML-DSA-44</span> signature
-                natively inside the Soroban host.
+                Every invoice gets its own unique{" "}
+                <code className="font-mono-code text-[#ececec]">W...</code> deposit
+                address so payments match the right job automatically. Small payouts go
+                through fast, while large payouts above your limit require a{" "}
+                <span className="text-[#ececec]">quantum-safe ML-DSA-44 signature</span>{" "}
+                verified directly on Stellar.
               </p>
             </div>
           </Reveal>
@@ -98,7 +99,7 @@ export default function LandingPage() {
             <Reveal>
               <div className="group flex items-end gap-3">
                 <h3 className="text-2xl font-normal tracking-[-0.02em] text-[#ececec] sm:text-4xl">
-                  Protocol Stack
+                  What Powers It
                 </h3>
                 <ArrowDownRight className="arrow-nudge mb-0.5 h-6 w-6 text-[#e4572e] sm:h-8 sm:w-8" />
               </div>
@@ -108,8 +109,9 @@ export default function LandingPage() {
 
             <Reveal delayMs={180}>
               <p className="mt-8 max-w-[60ch] text-sm font-light leading-relaxed text-[#9e9e9e]">
-                Live multi-token policies configured on Stellar Testnet: XLM (PQ &ge; 50
-                XLM, 80 XLM / 24h cap) and USDC (PQ &ge; 200 USDC, 500 USDC / 24h cap).
+                Active rules live on Stellar Testnet: payouts of 50 XLM+ (or 200 USDC+)
+                require quantum-safe approval. Normal payouts are capped at 80 XLM or 500
+                USDC per 24 hours.
               </p>
             </Reveal>
           </div>
@@ -144,16 +146,17 @@ export default function LandingPage() {
         <section className="relative mx-auto max-w-3xl pt-14 pb-8 sm:pt-20">
           <Reveal>
             <h2 className="text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl">
-              Verify It
+              Try It
               <br />
-              On-Chain.
+              Live On-Chain.
             </h2>
 
             <p className="mt-5 max-w-[54ch] text-sm font-light leading-relaxed text-[#b0b0b0] sm:text-base">
-              No wallet installation required to test. Open the live Testnet sandbox to
-              trigger real CAP-84 <code className="font-mono-code text-[#ececec]">W...</code>{" "}
-              deposits, watch Ed25519 get blocked above threshold, and settle with a real
-              ML-DSA-44 signature.
+              No wallet setup required. Open the live Testnet sandbox to create an invoice,
+              pay into its unique{" "}
+              <code className="font-mono-code text-[#ececec]">W...</code> address, watch a
+              normal release get blocked on a large payout, and unlock it with a real
+              quantum-safe signature.
             </p>
 
             <ArrowDownRight className="mt-7 h-7 w-7 text-[#8e8e8e]" />
@@ -169,7 +172,7 @@ export default function LandingPage() {
                   <ShieldCheck className="h-4 w-4" />
                 </span>
                 <span className="font-mono-code text-xs sm:text-sm">
-                  /vault — Interactive Testnet Sandbox
+                  /vault — Try the Live Demo Sandbox
                 </span>
               </Link>
 
@@ -183,7 +186,7 @@ export default function LandingPage() {
                   <FileCode2 className="h-4 w-4" />
                 </span>
                 <span className="font-mono-code text-xs sm:text-sm">
-                  Contract {shortKey(deployment.contractId, 8, 8)}
+                  Inspect Contract ({shortKey(deployment.contractId, 8, 8)})
                 </span>
               </a>
 
@@ -197,7 +200,7 @@ export default function LandingPage() {
                   <Terminal className="h-4 w-4" />
                 </span>
                 <span className="font-mono-code text-xs sm:text-sm">
-                  ML-DSA-44 Tx {shortKey(deployment.txs.releasePq, 10, 8)}
+                  Quantum-Safe Proof ({shortKey(deployment.txs.releasePq, 10, 8)})
                 </span>
               </a>
 
@@ -211,7 +214,7 @@ export default function LandingPage() {
                   <GitBranch className="h-4 w-4" />
                 </span>
                 <span className="font-mono-code text-xs sm:text-sm">
-                  github.com/emmyanzx/bellvault
+                  Source Code — github.com/emmyanzx/bellvault
                 </span>
               </a>
             </Reveal>
@@ -223,21 +226,21 @@ export default function LandingPage() {
                     NETWORK
                   </div>
                   <div className="text-xs font-semibold text-white">
-                    Stellar Testnet (Bell)
+                    Stellar Testnet (Protocol 30)
                   </div>
                 </div>
                 <div className="mt-4 space-y-1.5 font-mono-code text-[11px] text-[#b0b0b0]">
                   <div className="flex justify-between">
-                    <span>WASM</span>
+                    <span>Contract Size</span>
                     <span className="text-white">23.7 KB</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Tests</span>
+                    <span>Auto Tests</span>
                     <span className="text-[#38b885]">8 / 8 PASS</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>PQ Sig</span>
-                    <span className="text-[#dfa042]">2,420 B</span>
+                    <span>Quantum Sig</span>
+                    <span className="text-[#dfa042]">ML-DSA-44 (2,420 B)</span>
                   </div>
                 </div>
               </div>

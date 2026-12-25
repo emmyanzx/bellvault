@@ -30,12 +30,12 @@ const ERROR_MAP: Record<number, { code: string; detail: string }> = {
   10: {
     code: "RequiresPostQuantum",
     detail:
-      "Blocked on-chain (Error #10): Amount meets or exceeds the token PQ threshold — standard Ed25519 release is rejected; FIPS 204 ML-DSA-44 signature required.",
+      "Blocked on-chain: this payout is at or above the vault’s safety limit, so normal release isn’t allowed. Click Quantum-Safe Release instead (Error #10 · ML-DSA-44 required).",
   },
   11: {
     code: "StandardWindowCapExceeded",
     detail:
-      "Blocked on-chain (Error #11): Rolling 24-hour Ed25519 aggregate cap exceeded — anti-splitting guard requires FIPS 204 ML-DSA-44 authorization.",
+      "Blocked on-chain: the 24-hour normal payout limit has been reached to prevent split-payout bypasses. Click Quantum-Safe Release instead (Error #11 · ML-DSA-44 required).",
   },
   12: { code: "ExceedsUncreditedSurplus", detail: "Sweep exceeds uncredited surplus; escrowed balances are protected." },
   13: { code: "InvalidContext", detail: "ML-DSA context exceeds 255 bytes." },
@@ -371,7 +371,7 @@ export async function runSandboxAction(input: {
       label,
       amountXlm: amountNum,
       txHash: res.txHash,
-      message: `Created invoice #${muxId} (${amountNum} XLM) with CAP-84 W... address.`,
+      message: `Created invoice #${muxId} (${amountNum} XLM) with its own unique W... deposit address.`,
     };
   }
 
@@ -394,7 +394,7 @@ export async function runSandboxAction(input: {
       muxId,
       muxedAddress: muxedW,
       txHash: res.txHash,
-      message: `Funded invoice #${muxId} on-chain via CAP-84 W... MuxedAddress transfer (emits to_muxed_id=${muxId}).`,
+      message: `Payment confirmed for invoice #${muxId}. Funds are now safely held in escrow via its unique W... address (CAP-84).`,
     };
   }
 
@@ -409,7 +409,7 @@ export async function runSandboxAction(input: {
       action: "release_standard",
       muxId,
       txHash: res.txHash,
-      message: `Released invoice #${muxId} via Ed25519 standard admin tier (within 50 XLM threshold & 24h cap).`,
+      message: `Paid out invoice #${muxId} using normal approval (within the single-payout and 24-hour limits).`,
     };
   }
 
@@ -433,7 +433,7 @@ export async function runSandboxAction(input: {
       payloadBytes: payloadBytes.length,
       signatureBytes: sigBytes.length,
       txHash: res.txHash,
-      message: `Verified 2,420-byte FIPS 204 ML-DSA-44 signature on-chain via CAP-87 ml_dsa_44_verify and released invoice #${muxId}!`,
+      message: `Paid out invoice #${muxId}! Stellar verified the 2,420-byte quantum-safe signature on-chain (CAP-87 · ML-DSA-44).`,
     };
   }
 
@@ -453,7 +453,7 @@ export async function runSandboxAction(input: {
       action: "refund_pq",
       muxId,
       txHash: res.txHash,
-      message: `Refunded invoice #${muxId} back to client using ML-DSA-44 post-quantum authorization.`,
+      message: `Refunded invoice #${muxId} back to the client with quantum-safe approval (ML-DSA-44).`,
     };
   }
 

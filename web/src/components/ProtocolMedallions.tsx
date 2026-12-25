@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const PROTOCOL_MEDALLIONS = [
-  { glyph: "P30", label: "Protocol 30 Bell", sub: "Soroban SDK 30.1" },
-  { glyph: "W…", label: "CAP-84 Muxed", sub: "1 contract, ∞ IDs" },
-  { glyph: "PQ", label: "CAP-87 ML-DSA", sub: "2,420B host verify" },
-  { glyph: "24h", label: "Splitting Cap", sub: "Rolling Ed25519 limit" },
-  { glyph: "SAC", label: "XLM + USDC", sub: "Per-token policy" },
+  { glyph: "P30", label: "Stellar Upgrade", sub: "Protocol 30 (Bell)" },
+  { glyph: "W…", label: "Unique Addresses", sub: "1 vault, unlimited IDs" },
+  { glyph: "PQ", label: "Quantum Lock", sub: "ML-DSA-44 approval" },
+  { glyph: "24h", label: "Daily Limit", sub: "Blocks split bypass" },
+  { glyph: "PAY", label: "XLM & USDC", sub: "Rules per currency" },
 ];
 
 export default function ProtocolMedallions() {

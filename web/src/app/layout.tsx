@@ -17,9 +17,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BellVault — Protocol 30 Muxed Escrow & Post-Quantum Treasury",
+  title: "BellVault — Client Escrow with Quantum-Safe Payouts on Stellar",
   description:
-    "Single Soroban smart contract with CAP-84 W... muxed invoice addresses and native CAP-87 NIST ML-DSA-44 post-quantum treasury verification on Stellar Testnet.",
+    "One Stellar vault that gives every client invoice its own deposit address and protects large payouts with quantum-safe approval (Protocol 30 · CAP-84 + CAP-87).",
 };
 
 export default function RootLayout({
