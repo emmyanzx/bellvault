@@ -73,7 +73,7 @@ export default function HeroFolder({
 
         <div className="vault-folder-back relative -mt-px rounded-tl-xl rounded-tr-none rounded-b-xl px-5 pt-4 pb-6 sm:px-8">
           {/* Top back-plate corner arrow + status */}
-          <div className="mb-2 flex items-center justify-between text-xs text-[#9c9c9c]">
+          <div className="mb-7 flex items-center justify-between text-xs text-[#9c9c9c]">
             <ArrowDownRight className="h-4 w-4 text-[#a8a8a8]" />
             <span className="font-mono-code text-[11px] text-[#38b885]">
               TESTNET LIVE | 8/8 TESTS
@@ -85,7 +85,7 @@ export default function HeroFolder({
             <div
               className="dossier-slip border border-[#3e3e3e] bg-[#1a1a1a] px-4 py-3 sm:px-5"
               style={{
-                transform: slipPulled ? "translateY(-18px)" : "translateY(14px)",
+                transform: slipPulled ? "translateY(-8px)" : "translateY(14px)",
               }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
