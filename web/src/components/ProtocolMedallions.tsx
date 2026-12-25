@@ -12,20 +12,20 @@ const PROTOCOL_MEDALLIONS = [
 
 export default function ProtocolMedallions() {
   const ref = useRef<HTMLDivElement>(null);
-  const [drawn, setDrawn] = useState(false);
+  const [lockedIn, setLockedIn] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDrawn(true);
+      setLockedIn(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setDrawn(true);
+          setLockedIn(true);
           observer.disconnect();
         }
       },
@@ -40,15 +40,17 @@ export default function ProtocolMedallions() {
       {PROTOCOL_MEDALLIONS.map((item, idx) => (
         <div
           key={item.glyph}
-          style={{ transitionDelay: `${idx * 70}ms` }}
-          className={`group flex flex-col items-center text-center transition-[opacity,transform] duration-300 ease-out ${
-            drawn ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-          }`}
+          className="group flex flex-col items-center text-center"
         >
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#121212] transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-105">
+          {/* Vault-tumbler dial ring: rotates into mechanical detent on reveal and on hover */}
+          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#121212]">
             <svg
               viewBox="0 0 80 80"
-              className="absolute inset-0 h-full w-full -rotate-90 transition-transform duration-500 ease-out group-hover:rotate-[-55deg]"
+              className="tumbler-ring absolute inset-0 h-full w-full"
+              style={{
+                transform: lockedIn ? "rotate(-90deg)" : "rotate(-155deg)",
+                transitionDelay: `${idx * 65}ms`,
+              }}
               aria-hidden="true"
             >
               <circle
@@ -67,11 +69,7 @@ export default function ProtocolMedallions() {
                 stroke="#dfa042"
                 strokeWidth="3.5"
                 strokeDasharray="165 226"
-                strokeDashoffset={drawn ? 0 : 165}
                 strokeLinecap="round"
-                style={{
-                  transition: `stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * 85}ms`,
-                }}
               />
               <circle
                 cx="40"
@@ -81,12 +79,8 @@ export default function ProtocolMedallions() {
                 stroke="#c43d25"
                 strokeWidth="3.5"
                 strokeDasharray="48 226"
-                strokeDashoffset={drawn ? -168 : -120}
+                strokeDashoffset="-168"
                 strokeLinecap="round"
-                style={{
-                  opacity: drawn ? 1 : 0,
-                  transition: `stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * 85 + 220}ms, opacity 240ms ease ${idx * 85 + 220}ms`,
-                }}
               />
             </svg>
             <span className="font-mono-code relative z-10 text-base font-bold tracking-tight text-[#ececec]">

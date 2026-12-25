@@ -44,35 +44,6 @@ body {
   background-position: top center;
 }
 
-/* Pure CSS Scroll-Timeline top progress rule (zero JS scroll polling, compositor-only) */
-.scroll-progress-rule {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 50;
-  background-color: var(--accent-orange);
-  transform-origin: 0% 50%;
-  transform: scaleX(0);
-  pointer-events: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  @keyframes grow-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  .scroll-progress-rule {
-    animation: grow-progress linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
 /* Signature floating glass-rim active nav pill */
 .nav-pill-active {
   background-color: rgba(255, 255, 255, 0.08);
@@ -100,54 +71,38 @@ body {
     0 -8px 24px rgba(0, 0, 0, 0.65);
 }
 
-/* One-shot compositor entrance animations (<=14px, transform + opacity only) */
-@keyframes folder-settle {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Sliding physical escrow slip tucked inside the matte folder pocket */
+.dossier-slip {
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes pocket-seat {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-enter {
-  animation: folder-settle 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-pocket-enter {
-  animation: pocket-seat 420ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
-}
-
-/* IntersectionObserver one-shot reveal blocks */
-.reveal-block {
-  opacity: 0;
-  transform: translateY(14px);
+/* Crisp drafting-sheet clip unmask (replaces generic fade-up) */
+.drafting-mask {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0.25;
   transition:
-    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease;
 }
 
-.reveal-block.is-visible {
+.drafting-mask.is-unmasked {
+  clip-path: inset(0 0 0% 0);
   opacity: 1;
-  transform: translateY(0);
+}
+
+/* Combination-vault tumbler dial ring rotation */
+.tumbler-ring {
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .tumbler-ring {
+  transform: rotate(-42deg) !important;
+  transition-delay: 0ms !important;
 }
 
 /* Subtle diagonal nudge on directional arrows */
 .arrow-nudge {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .arrow-nudge {
@@ -162,22 +117,19 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-progress-rule {
-    display: none;
+  .dossier-slip,
+  .tumbler-ring,
+  .arrow-nudge {
+    transition: none;
   }
-  .hero-enter,
-  .hero-pocket-enter {
-    animation: none;
-  }
-  .reveal-block,
-  .reveal-block.is-visible {
+  .drafting-mask,
+  .drafting-mask.is-unmasked {
+    clip-path: none;
     opacity: 1;
-    transform: none;
     transition: none;
   }
-  .arrow-nudge,
+  .group:hover .tumbler-ring,
   .group:hover .arrow-nudge {
-    transition: none;
-    transform: none;
+    transform: none !important;
   }
 }
