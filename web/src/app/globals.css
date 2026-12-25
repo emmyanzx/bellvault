@@ -1,33 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --ink: #0c1724;
-  --muted: #4b5d73;
-  --border: #d8e0ea;
-  --accent: #0052cc;
-  --pq: #4f46e5;
-  --ok: #0b6e4f;
-  --warn: #b45309;
+  --bg: #0c0c0c;
+  --grid-line: #1a1a1a;
+  --surface: #141414;
+  --surface-raised: #1b1b1b;
+  --border: #2a2a2a;
+  --border-strong: #4a4a4a;
+  --text: #ececec;
+  --text-strong: #ffffff;
+  --text-muted: #b0b0b0;
+  --text-dim: #7c7c7c;
+  --accent-orange: #e4572e;
+  --accent-amber: #dfa042;
+  --ok: #38b885;
+  --danger: #f0655d;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
-  background: var(--bg);
-  color: var(--ink);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-.font-serif-display {
-  font-family: var(--font-serif), Georgia, serif;
-}
-
 .font-mono-code {
   font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exposed matte-black architectural square grid canvas */
+.architectural-grid {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: top center;
+}
+
+/* Signature floating glass-rim active nav pill */
+.nav-pill-active {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid #767676;
+  color: var(--text-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* Tactile matte-black tabbed dossier folder centerpiece */
+.vault-folder-back {
+  background-color: #212121;
+  border: 1px solid #595959;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 32px 72px rgba(0, 0, 0, 0.85);
+}
+
+.vault-folder-front {
+  background-color: #141414;
+  border: 1px solid #3f3f3f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 -8px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle interactive transitions respecting reduced motion */
+.tactile-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.tactile-lift:hover {
+  transform: translateY(-3px);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tactile-lift,
+  .tactile-lift:hover {
+    transition: none;
+    transform: none;
+  }
 }
